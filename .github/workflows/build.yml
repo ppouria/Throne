@@ -51,21 +51,6 @@ jobs:
           - cross_os: linux
             cross_arch: arm64
             runner: ubuntu-22.04
-          - cross_os: darwin
-            cross_arch: amd64
-            runner: macos-latest
-          - cross_os: darwin
-            cross_arch: arm64
-            runner: macos-latest
-          - cross_os: darwinlegacy
-            cross_arch: amd64
-            runner: macos-latest
-          - cross_os: windowslegacy
-            cross_arch: amd64
-            runner: macos-latest
-          - cross_os: windowslegacy
-            cross_arch: 386
-            runner: macos-latest
       fail-fast: false
     runs-on: ${{ matrix.runner }}
     env:
@@ -257,27 +242,6 @@ jobs:
             target: aarch64
             dest_suffix: linux-arm64-system-qt
             common: linux-arm64
-            launcher: ccache
-          - platform: macos-latest
-            qt_version: "6.12.1"
-            osx_target: "14.4"
-            target: x86_64
-            dest_suffix: darwin-amd64
-            common: darwin-amd64
-            launcher: ccache
-          - platform: macos-latest
-            qt_version: "6.12.1"
-            osx_target: "14.4"
-            target: arm64
-            dest_suffix: darwin-arm64
-            common: darwin-arm64
-            launcher: ccache
-          - platform: macos-15
-            qt_version: "6.4.3"
-            osx_target: "10.15"
-            target: x86_64
-            dest_suffix: darwinlegacy-amd64
-            common: darwinlegacy-amd64
             launcher: ccache
           - platform: windows-2022
             qt_version: "6.2.13"
